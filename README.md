@@ -1,52 +1,39 @@
-# Portfolio — RAKOTOVAO Tanteliniaina Martinoh
+# Portfolio de Tanteliniaina Martinoh Rakotovao
 
-Site statique (HTML / CSS / JavaScript). Pas de backend, pas d'installation, pas de build.
+Portfolio de développeur fullstack basé à Fianarantsoa, Madagascar. Le site présente mes projets web, mon parcours et mes compétences en développement, en sécurité des applications et en intelligence artificielle.
 
-## Structure
+Le site est réalisé en HTML, CSS et JavaScript. Il propose un thème sombre par défaut, des filtres par technologie et des fiches détaillées pour les projets.
 
-```
-portfolio/
-├── index.html              ← structure de la page
-├── assets/
-│   ├── css/style.css       ← tout le design (thèmes, animations, responsive)
-│   ├── js/data.js          ← ✏️ VOS DONNÉES : le seul fichier à modifier
-│   ├── js/main.js          ← affichage des données + animations
-│   └── img/
-│       ├── profile.jpg     ← photo de profil
-│       └── projects/       ← captures d'écran de vos projets
-├── .vercelignore           ← exclut _ancien/ du déploiement
-└── _ancien/                ← ancien code (backend, admin, ancienne page), conservé pour référence
-```
+## Organisation du code
 
-## Modifier le contenu
-
-Ouvrez `assets/js/data.js`. Tout s'y trouve : profil, compétences, expériences, formation, projets.
-Les statistiques, les filtres de projets, la timeline et les durées sont calculés automatiquement.
-
-**Ajouter un projet :** copiez un bloc `{ ... }` dans `projects`, puis modifiez-le.
-
-**Ajouter des images à un projet :** placez les fichiers dans `assets/img/projects/`, puis :
-
-```js
-images: ["assets/img/projects/recrutement-1.jpg", "assets/img/projects/recrutement-2.jpg"]
-```
-
-La première image devient la couverture de la carte, et toutes les images défilent dans la fenêtre du projet.
-
-**Mettre un projet en avant :** `featured: true` (le premier projet mis en avant s'affiche en grand sur ordinateur).
+| Fichier ou dossier | Contenu |
+| --- | --- |
+| `index.html` | Structure et sections du site |
+| `assets/css/style.css` | Styles, thèmes et mise en page responsive |
+| `assets/js/data.js` | Profil, compétences, expériences, formations et projets |
+| `assets/js/main.js` | Affichage des données, interactions et formulaire |
+| `assets/img/` | Portrait et images des projets |
 
 ## Tester en local
 
-Ouvrez simplement `index.html` dans votre navigateur (double-clic), ou utilisez l'extension « Live Server » de VS Code.
+Servez le dossier du dépôt avec Live Server dans VS Code ou, si Python est installé, lancez cette commande depuis la racine du dépôt.
 
-## Déployer sur Vercel
+```sh
+python -m http.server 5500
+```
 
-1. Dans les paramètres du projet Vercel → **Root Directory** : laissez vide (racine du dépôt).
-2. Framework Preset : **Other**. Pas de commande de build.
-3. Poussez le code : Vercel redéploie automatiquement.
+Ouvrez ensuite `http://localhost:5500/` dans le navigateur.
 
-Le service Railway (ancien backend) n'est plus utilisé : vous pouvez l'arrêter.
+## Modifier le contenu
+
+Pour ajouter un projet, ajoutez une entrée dans le tableau `projects` de `assets/js/data.js`. Placez les captures dans `assets/img/projects/` et renseignez leurs chemins dans `images`. La première image sert de couverture. Ajoutez `featured: true` pour mettre un projet en avant.
+
+## Déployer
+
+Importez le dépôt sur un hébergeur de sites statiques, sélectionnez la branche `main` et publiez la racine du dépôt, où se trouve `index.html`. Aucune installation de dépendances ni commande de compilation n’est nécessaire.
 
 ## Formulaire de contact
 
-Le formulaire envoie les messages à l’adresse `profile.email` dans `assets/js/data.js` via FormSubmit.co. Lors du premier envoi, validez le lien reçu dans cette boîte, puis envoyez un second message de test pour vérifier la réception.
+FormSubmit.co transmet les messages à l’adresse `profile.email` définie dans `assets/js/data.js`. Le formulaire confirme l’envoi une fois la réponse du service reçue. L’onglet doit rester ouvert jusqu’à cette confirmation.
+
+Après un changement d’adresse ou de domaine, testez le formulaire depuis le site publié. Si FormSubmit envoie un e-mail d’activation, suivez son lien, puis vérifiez la réception d’un nouveau message.
