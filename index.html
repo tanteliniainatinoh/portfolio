@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Martinoh — Développeur Fullstack · Madagascar</title>
+  <meta name="description" content="Portfolio de RAKOTOVAO Tanteliniaina Martinoh, développeur Fullstack (Next.js, React, Vue.js, Laravel, Node.js) basé à Fianarantsoa, Madagascar.">
+  <meta name="theme-color" content="#09090b">
+  <meta name="author" content="RAKOTOVAO Tanteliniaina Martinoh">
+
+  <!-- Partage (Facebook, WhatsApp, LinkedIn...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martinoh — Développeur Fullstack">
+  <meta property="og:description" content="Applications web complètes : Next.js, React, Vue.js, Laravel, Node.js. Basé à Fianarantsoa, Madagascar.">
+  <meta property="og:image" content="https://tanteliniainatix.vercel.app/assets/img/profile.jpg">
+  <meta property="og:url" content="https://tanteliniainatix.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+
+
+  <!-- Thème appliqué avant l'affichage (évite le flash) -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('mrt-theme');
+      if (t !== 'light') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-name"><span>Martinoh</span><em>.</em></div>
+      <div class="preloader-bar"><span id="preloader-bar"></span></div>
+      <div class="preloader-count" id="preloader-count">0</div>
+    </div>
+  </div>
+
+  <!-- ============ EFFETS GLOBAUX ============ -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <nav class="nav" aria-label="Navigation principale">
+      <span class="nav-indicator" id="nav-indicator"></span>
+      <a href="#apropos" data-nav="apropos">À propos</a>
+      <a href="#competences" data-nav="competences">Compétences</a>
+      <a href="#parcours" data-nav="parcours">Parcours</a>
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Changer de thème">
+        <i class="fa-solid fa-moon icon-moon"></i>
+        <i class="fa-solid fa-sun icon-sun"></i>
+      </button>
+      <a href="#contact" class="btn btn-sm btn-primary header-cta magnetic">
+        <span>Me contacter</span><i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ DOCK MOBILE ============ -->
+  <nav class="dock" aria-label="Navigation mobile">
+    <a href="#accueil" data-nav="accueil"><i class="fa-solid fa-house"></i><span>Accueil</span></a>
+    <a href="#apropos" data-nav="apropos"><i class="fa-regular fa-user"></i><span>Profil</span></a>
+    <a href="#parcours" data-nav="parcours"><i class="fa-solid fa-route"></i><span>Parcours</span></a>
+    <a href="#projets" data-nav="projets"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
+    <a href="#contact" data-nav="contact"><i class="fa-regular fa-paper-plane"></i><span>Contact</span></a>
+  </nav>
+
+  <main>
+    <!-- ============ ACCUEIL ============ -->
+    <section class="hero" id="accueil">
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      </div>
+      <div class="grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="pill-status hero-anim" style="--d:0">
+            <span class="pulse"></span><span data-bind="profile.availableText"></span>
+          </div>
+
+          <p class="hero-hello hero-anim" style="--d:1">
+            Bonjour, je suis <strong data-bind="profile.familyName"></strong>
+          </p>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="hero-word" data-bind="profile.firstName"></span></span>
+            <span class="line"><span class="hero-word"><span data-bind="profile.lastName"></span><em class="dot">.</em></span></span>
+          </h1>
+
+          <p class="hero-role hero-anim" style="--d:4">
+            Je crée <span class="rotator" id="rotator"><span class="rotator-word"></span></span>
+          </p>
+
+          <p class="hero-desc hero-anim" style="--d:5" data-bind="profile.intro"></p>
+
+          <div class="hero-cta hero-anim" style="--d:6">
+            <a href="#projets" class="btn btn-primary magnetic"><span>Voir mes projets</span><i class="fa-solid fa-arrow-down"></i></a>
+            <a href="#contact" class="btn btn-ghost magnetic"><span>Travaillons ensemble</span><i class="fa-regular fa-paper-plane"></i></a>
+          </div>
+
+          <div class="hero-stats hero-anim" style="--d:7" id="hero-stats"></div>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--d:3" id="hero-visual">
+          <div class="photo-frame" data-depth="0.6">
+            <div class="photo-border"></div>
+            <div class="photo-inner">
+              <img id="hero-photo" src="assets/img/profile.jpg" alt="Photo de Martinoh" width="912" height="1136" fetchpriority="high">
+            </div>
+            <div class="photo-tag">
+              <i class="fa-solid fa-location-dot"></i>
+              <span data-bind="profile.location"></span>
+            </div>
+          </div>
+
+          <div class="float-chip chip-1" data-depth="1.4"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="">React</div>
+          <div class="float-chip chip-2" data-depth="1.1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="">Laravel</div>
+          <div class="float-chip chip-3" data-depth="1.7"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="">Node.js</div>
+          <div class="float-chip chip-4" data-depth="1.3"><img class="ico-dark" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="">Next.js</div>
+
+          <div class="code-card" data-depth="0.9" aria-hidden="true">
+            <div class="code-dots"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> <span class="v">dev</span> = {
+  nom: <span class="s">'Martinoh'</span>,
+  stack: <span class="s">'fullstack'</span>,
+  passion: <span class="b">true</span>
+};</pre>
+          </div>
+        </div>
+      </div>
+
+      <a href="#apropos" class="scroll-cue" aria-label="Défiler vers le bas">
+        <span class="mouse"><span></span></span>
+        <span>Défiler</span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE TECHNOS ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-1"></div>
+      <div class="marquee-track reverse" id="marquee-2"></div>
+    </div>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="section" id="apropos">
+      <div class="container">
+        <header class="sec-head">
+          <span class="sec-index reveal">01 — À propos</span>
+          <h2 class="sec-title split">Transformer des idées en <em>applications</em> claires &amp; fiables</h2>
+        </header>
+
+        <div class="bento" id="about-bento">
+          <article class="card bento-bio reveal spot">
+            <div class="card-label"><i class="fa-regular fa-user"></i> Qui suis-je</div>
+            <div class="bio-text" id="bio-text"></div>
+            <div class="bio-actions">
+              <a href="#projets" class="link-arrow">Découvrir mes réalisations <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="card bento-time reveal spot" style="--d:1">
+            <div class="card-label"><i class="fa-solid fa-earth-africa"></i> Basé à</div>
+            <div class="time-city" data-bind="profile.location"></div>
+            <div class="time-clock" id="local-time">--:--</div>
+            <div class="time-zone">Heure locale · GMT+3</div>
+            <div class="globe" aria-hidden="true"><span></span></div>
+          </article>
+
+          <article class="card bento-now reveal spot" style="--d:2">
+            <div class="card-label"><span class="pulse"></span> Actuellement</div>
+            <div class="now-title" id="now-title"></div>
+            <div class="now-sub" id="now-sub"></div>
+          </article>
+
+          <article class="card bento-quote reveal spot" style="--d:1">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <blockquote data-bind="profile.quote"></blockquote>
+            <div class="quote-sign">— <span data-bind="profile.shortName"></span></div>
+          </article>
+
+          <article class="card bento-services reveal spot" style="--d:2">
+            <div class="card-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Ce que je fais</div>
+            <div class="services" id="services"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+    <section class="section" id="competences">
+      <div class="container">
+        <header class="sec-head">
+          <span class="sec-index reveal">02 — Compétences</span>
+          <h2 class="sec-title split">Ma boîte à <em>outils</em> technique</h2>
+          <p class="sec-sub reveal">Les technologies que j'utilise au quotidien pour concevoir, développer et livrer.</p>
+        </header>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section" id="parcours">
+      <div class="container">
+        <header class="sec-head">
+          <span class="sec-index reveal">03 — Parcours</span>
+          <h2 class="sec-title split">Expériences &amp; <em>formation</em></h2>
+        </header>
+
+        <div class="segmented reveal" role="tablist" id="parcours-tabs">
+          <span class="segmented-bg"></span>
+          <button role="tab" class="active" data-tab="experiences" aria-selected="true">
+            <i class="fa-solid fa-briefcase"></i> Expériences <span class="count" id="count-exp"></span>
+          </button>
+          <button role="tab" data-tab="formation" aria-selected="false">
+            <i class="fa-solid fa-graduation-cap"></i> Formation <span class="count" id="count-form"></span>
+          </button>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline active" id="timeline-experiences" role="tabpanel"></div>
+          <div class="timeline" id="timeline-formation" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETS ============ -->
+    <section class="section" id="projets">
+      <div class="container">
+        <header class="sec-head sec-head-row">
+          <div>
+            <span class="sec-index reveal">04 — Projets</span>
+            <h2 class="sec-title split">Réalisations <em>sélectionnées</em></h2>
+          </div>
+          <p class="sec-sub reveal">De la conception au déploiement : des solutions web complètes pour des entreprises, des institutions et des projets académiques.</p>
+        </header>
+
+        <div class="filters reveal" id="filters" role="toolbar" aria-label="Filtrer les projets"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="sec-head center">
+          <span class="sec-index reveal">05 — Contact</span>
+          <h2 class="sec-title sec-title-xl split">Un projet en tête ? <em>Parlons-en.</em></h2>
+          <p class="sec-sub reveal">Disponible pour des missions freelance, un stage ou un poste en entreprise. Je réponds rapidement.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-cards" id="contact-cards"></div>
+
+          <form class="card contact-form reveal spot" id="contact-form" novalidate style="--d:1">
+            <div class="form-row">
+              <div class="field">
+                <input type="text" id="f-name" name="nom" placeholder=" " required autocomplete="name">
+                <label for="f-name">Votre nom *</label>
+              </div>
+              <div class="field">
+                <input type="email" id="f-email" name="email" placeholder=" " required autocomplete="email">
+                <label for="f-email">Votre email *</label>
+              </div>
+            </div>
+            <div class="field">
+              <input type="text" id="f-subject" name="sujet" placeholder=" ">
+              <label for="f-subject">Sujet</label>
+            </div>
+            <div class="field">
+              <textarea id="f-message" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="f-message">Votre message *</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="f-submit">
+              <span class="btn-label">Envoyer le message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-big" aria-hidden="true">MARTINOH</div>
+      <div class="footer-row">
+        <p>© <span id="year"></span> <strong>RAKOTOVAO Tanteliniaina Martinoh</strong></p>
+        <div class="footer-socials" id="footer-socials"></div>
+        <a href="#accueil" class="to-top magnetic" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODALE PROJET ============ -->
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close icon-btn" data-close aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
